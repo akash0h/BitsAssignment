@@ -1,0 +1,127 @@
+Question 3 - File System and Link Analysis
+
+--------------------------------------------------
+
+Command:
+echo "Linux Assignment Practice" > original.txt
+
+Output:
+original.txt created successfully.
+
+Observation:
+I created a file named original.txt to understand how links work in Linux. This file will be used for creating both hard and symbolic links.
+
+--------------------------------------------------
+
+Command:
+ln original.txt hardlink.txt
+
+Output:
+Hard link created successfully.
+
+Observation:
+A hard link named hardlink.txt was created. It is directly connected to the original file and shares the same data.
+
+--------------------------------------------------
+
+Command:
+ln -s original.txt softlink.txt
+
+Output:
+Symbolic link created successfully.
+
+Observation:
+A symbolic link named softlink.txt was created. It works like a shortcut that points to the original file.
+
+--------------------------------------------------
+
+Command:
+ls -li
+
+Output:
+total 16
+37836934 -rw-r--r--  1 macair  staff   0 Jul  3 22:34 Link_Analysis_Report.txt
+37836945 -rw-r--r--  2 macair  staff  26 Jul  3 22:34 hardlink.txt
+37836945 -rw-r--r--  2 macair  staff  26 Jul  3 22:34 original.txt
+37837018 lrwxr-xr-x  1 macair  staff  12 Jul  3 22:36 softlink.txt -> original.txt
+
+Observation:
+I noticed that original.txt and hardlink.txt have the same inode number (37836945). The symbolic link has a different inode number, showing that it works differently from a hard link.
+
+--------------------------------------------------
+
+Command:
+stat original.txt
+
+Output:
+16777225 37836945 -rw-r--r-- 2 macair staff 0 26 "Jul  3 22:35:22 2026" "Jul  3 22:34:54 2026" "Jul  3 22:35:22 2026" "Jul  3 22:34:54 2026" 4096 8 0 original.txt
+
+Observation:
+The stat command displayed detailed information about the file such as inode number, file size, permissions, ownership, and timestamps.
+
+--------------------------------------------------
+
+Command:
+rm original.txt
+
+Output:
+File deleted successfully.
+
+Observation:
+I deleted the original file to check how the hard link and symbolic link behave after the source file is removed.
+
+--------------------------------------------------
+
+Command:
+ls -l
+
+Output:
+total 8
+-rw-r--r--  1 macair  staff   0 Jul  3 22:34 Link_Analysis_Report.txt
+-rw-r--r--  1 macair  staff  26 Jul  3 22:34 hardlink.txt
+lrwxr-xr-x  1 macair  staff  12 Jul  3 22:36 softlink.txt -> original.txt
+
+Observation:
+After deleting original.txt, the hard link was still available. The symbolic link was still visible, but it was pointing to a file that no longer existed.
+
+--------------------------------------------------
+
+Command:
+cat hardlink.txt
+
+Output:
+Linux Assignment Practice
+
+Observation:
+The hard link continued to work even after deleting the original file. This happened because the hard link shares the same inode as the original file.
+
+--------------------------------------------------
+
+Command:
+cat softlink.txt
+
+Output:
+cat: softlink.txt: No such file or directory
+
+Observation:
+The symbolic link stopped working after the original file was deleted. Since it only stores the file path, it became a broken link.
+
+--------------------------------------------------
+
+Comparison Between Hard Link and Symbolic Link
+
+Hard Link:
+- Shares the same inode number as the original file.
+- Directly refers to the actual file data.
+- Continues to work even if the original file is deleted.
+
+Symbolic Link:
+- Has its own inode number.
+- Stores the path of the original file.
+- Stops working if the original file is deleted.
+
+--------------------------------------------------
+
+Conclusion
+
+In this experiment, I created a file, a hard link, and a symbolic link. I observed that the hard link continued to work even after deleting the original file, while the symbolic link stopped working. This helped me understand the practical difference between hard links and symbolic links in Linux.

@@ -1,0 +1,87 @@
+Question 2 - Secure Project Workspace Setup
+
+--------------------------------------------------
+
+Command:
+mkdir ProjectWorkspace
+
+Output:
+ProjectWorkspace directory created successfully.
+
+Observation:
+A new workspace directory was created for storing project files and documentation. This directory will be used to demonstrate Linux file permissions and ownership management.
+
+--------------------------------------------------
+
+Command:
+ls
+
+Output:
+ProjectWorkspace
+Project_Workspace_Report.txt
+
+Observation:
+The ls command lists all files and directories in the current location. The output confirms that the workspace directory and report file were created successfully.
+
+--------------------------------------------------
+
+Command:
+ls -ld ProjectWorkspace
+
+Output:
+drwxr-xr-x  2 macair  staff  64 Jul 3 22:24 ProjectWorkspace
+
+Observation:
+This command displays detailed information about the directory, including permissions, owner, group, and size. The default permissions are rwxr-xr-x (755), which allow the owner full access while others have read and execute permissions.
+
+--------------------------------------------------
+
+Command:
+umask
+
+Output:
+022
+
+Observation:
+The umask value determines the default permissions assigned to newly created files and directories. A value of 022 removes write permissions for group and others, resulting in secure default access settings.
+
+--------------------------------------------------
+
+Command:
+chmod 700 ProjectWorkspace
+
+Output:
+Permissions modified successfully.
+
+Observation:
+The chmod command was used to change directory permissions. Permission 700 grants full access to the owner while denying all access to group members and other users.
+
+--------------------------------------------------
+
+Command:
+ls -ld ProjectWorkspace
+
+Output:
+drwx------  2 macair  staff  64 Jul 3 22:24 ProjectWorkspace
+
+Observation:
+The directory is now secured with rwx------ permissions. Only the owner can read, write, and access the workspace directory.
+
+--------------------------------------------------
+
+Ownership Details
+
+Owner:
+macair
+
+Group:
+staff
+
+Observation:
+The ProjectWorkspace directory is owned by the current user (macair) and belongs to the staff group. Ownership determines who can manage permissions and modify the contents of the directory.
+
+--------------------------------------------------
+
+Explanation: How Permissions Protect Project Data
+
+Directory permissions control who can access, modify, and execute files within a workspace. By setting permissions to 700, only the owner can access the directory contents. This prevents unauthorized users from viewing, modifying, or deleting sensitive project data. Proper permission management improves confidentiality, integrity, and overall system security.

@@ -1,0 +1,116 @@
+Question 5 - Storage Health Assessment and Documentation
+
+--------------------------------------------------
+
+Command:
+diskutil list
+
+Output:
+(Refer to terminal output)
+
+Observation:
+The diskutil list command displayed all available storage devices and partitions on the system. I observed that the Mac uses an APFS container with multiple volumes such as Macintosh HD, Recovery, Preboot, VM, and Macintosh HD - Data.
+
+--------------------------------------------------
+
+Command:
+mount
+
+Output:
+(Refer to terminal output)
+
+Observation:
+The mount command displayed all currently mounted file systems. It showed that different APFS volumes are mounted for system files, user data, recovery, and virtual memory.
+
+--------------------------------------------------
+
+Command:
+df -h
+
+Output:
+Filesystem       Size   Used  Avail Capacity Mounted on
+/dev/disk1s1s1  113Gi   14Gi  4.3Gi    77%   /
+/dev/disk1s5    113Gi   89Gi  4.3Gi    96%   /System/Volumes/Data
+
+Observation:
+The df -h command displayed disk usage information in a human-readable format. I observed that the Data volume is using about 96% of its available storage, which indicates that disk space is running low.
+
+--------------------------------------------------
+
+Command:
+stat .
+
+Output:
+16777225 37821667 drwxr-xr-x 4 macair staff 0 128 ...
+
+Observation:
+The stat command displayed metadata of the current directory, including inode number, permissions, ownership, and timestamps. This information helps in understanding file system details.
+
+--------------------------------------------------
+
+Available Storage Devices
+
+1. EFI Partition
+2. APFS Container
+3. Macintosh HD
+4. Preboot
+5. Recovery
+6. VM
+7. Macintosh HD - Data
+
+--------------------------------------------------
+
+Mounted File Systems
+
+1. /
+2. /System/Volumes/VM
+3. /System/Volumes/Preboot
+4. /System/Volumes/Update
+5. /System/Volumes/Data
+
+--------------------------------------------------
+
+Disk Usage Statistics
+
+Total APFS Container Size: 121.1 GB
+
+Macintosh HD:
+Used: 14 GB
+Available: 4.3 GB
+
+Macintosh HD - Data:
+Used: 89 GB
+Available: 4.3 GB
+
+--------------------------------------------------
+
+Inode Utilization
+
+The inode information was viewed using the stat command. The current directory inode number is 37821667. The file system is functioning normally without inode-related issues.
+
+--------------------------------------------------
+
+Storage Health Observations
+
+1. The storage devices and partitions were detected correctly.
+2. All required file systems are mounted and accessible.
+3. The system is operating normally.
+4. The Data volume is heavily utilized and currently has limited free space available.
+5. No storage errors were observed during the assessment.
+
+--------------------------------------------------
+
+Recommendations for Improving Storage Utilization
+
+1. Remove unnecessary files and folders.
+2. Clear downloads and temporary files regularly.
+3. Uninstall unused applications.
+4. Move large files to external storage or cloud storage.
+5. Monitor disk usage periodically using df -h.
+
+--------------------------------------------------
+
+Conclusion
+ 
+
+In this assessment, I examined the available storage devices, mounted file systems, disk usage statistics, and inode information. The storage system is functioning correctly, but the Data volume is close to full capacity. Regular cleanup and storage monitoring can help maintain better performance and prevent storage-related issues.

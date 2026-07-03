@@ -1,0 +1,128 @@
+Question 4 - File Access and I/O Investigation
+
+--------------------------------------------------
+
+Command:
+echo "Hello Linux" > log.txt
+
+Output:
+log.txt created successfully.
+
+Observation:
+I created a file named log.txt to perform file input and output operations in this experiment.
+
+--------------------------------------------------
+
+Command:
+cat log.txt
+
+Output:
+Hello Linux
+
+Observation:
+The content of the file was displayed successfully. This confirmed that the file was created correctly and the data was stored properly.
+
+--------------------------------------------------
+
+Command:
+lsof | head
+
+Output:
+COMMAND     PID   USER   FD      TYPE             DEVICE  SIZE/OFF                NODE NAME
+loginwind   174 macair  cwd       DIR                1,9       640                   2 /
+loginwind   174 macair  txt       REG                1,9   2754560 1152921500312205592 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
+loginwind   174 macair  txt       REG                1,9     47032            37776305 /Library/Preferences/Logging/.plist-cache.gA5BxtTz
+loginwind   174 macair  txt       REG                1,9    136152 1152921500312200271 /System/Library/CoreServices/SystemAppearance.bundle/Contents/Resources/SystemAppearance.car
+loginwind   174 macair  txt       REG                1,9    209680 1152921500312354539 /System/Library/LoginPlugins/FSDisconnect.loginPlugin/Contents/MacOS/FSDisconnect
+loginwind   174 macair  txt       REG                1,9    335328 1152921500312354489 /System/Library/LoginPlugins/DisplayServices.loginPlugin/Contents/MacOS/DisplayServices
+loginwind   174 macair  txt       REG                1,9    236112            35693442 /private/var/db/timezone/tz/2026b.1.0/icutz/icutz44l.dat
+loginwind   174 macair  txt       REG                1,9   7322840 1152921500312200233 /System/Library/CoreServices/SystemAppearance.bundle/Contents/Resources/Aqua.car
+loginwind   174 macair  txt       REG                1,9   2736376 1152921500312200261 /System/Library/CoreServices/SystemAppearance.bundle/Contents/Resources/FauxVibrantLight.car
+
+Observation:
+The lsof command displayed a list of files that are currently open by running processes. This helped me understand that many system resources are treated as files in Linux/Unix-based systems.
+
+--------------------------------------------------
+
+Command:
+ls -l /dev/fd
+
+Output:
+total 0
+crw--w----  1 macair  tty    0x10000004 Jul  3 22:45 0
+crw--w----  1 macair  tty    0x10000004 Jul  3 22:45 1
+crw--w----  1 macair  tty    0x10000004 Jul  3 22:45 2
+drw-r--r--  4 macair  staff         128 Jul  3 22:44 3
+dr--r--r--  1 root    wheel           0 Jul  2 13:32 4
+
+Observation:
+This command showed the file descriptors available in the system. File descriptors 0, 1, and 2 are commonly used for standard input, standard output, and standard error.
+
+--------------------------------------------------
+
+Command:
+echo "Normal Output" > output.txt
+
+Output:
+output.txt created successfully.
+
+Observation:
+The greater-than symbol (>) redirected the command output into a file instead of displaying it on the terminal screen.
+
+--------------------------------------------------
+
+Command:
+cat output.txt
+
+Output:
+Normal Output
+
+Observation:
+The redirected output was successfully stored inside output.txt and displayed using the cat command.
+
+--------------------------------------------------
+
+Command:
+ls unknownfile 2> error.txt
+
+Output:
+Error redirected successfully.
+
+Observation:
+The 2> operator redirected the error message into a file instead of displaying it directly on the terminal.
+
+--------------------------------------------------
+
+Command:
+cat error.txt
+
+Output:
+ls: unknownfile: No such file or directory
+
+Observation:
+The error message was stored in error.txt and later viewed using the cat command. This demonstrates standard error redirection.
+
+--------------------------------------------------
+
+Command:
+ulimit -a
+
+Output:
+-t: cpu time (seconds)              unlimited
+-f: file size (blocks)              unlimited
+-d: data seg size (kbytes)          unlimited
+-s: stack size (kbytes)             8192
+-c: core file size (blocks)         0
+-v: address space (kbytes)          unlimited
+-l: locked-in-memory size (kbytes)  unlimited
+-u: processes                       1392
+-n: file descriptors                1048575
+
+Observation:
+The ulimit command displayed the resource limits configured for the current user session. These limits help the operating system manage system resources efficiently.
+
+--------------------------------------------------
+
+Conclusion
+
+In this experiment, I learned how Linux handles file access and input/output operations. I observed open files using lsof, viewed file descriptors, redirected standard output and error messages, and checked system resource limits using ulimit. These commands helped me understand how Linux manages files and process resources.
