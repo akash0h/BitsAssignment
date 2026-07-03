@@ -6,7 +6,24 @@ Command:
 diskutil list
 
 Output:
-(Refer to terminal output)
+macair@Macs-MacBook-Air Question5 % diskutil list
+/dev/disk0 (internal, physical):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        *121.3 GB   disk0
+   1:                        EFI ⁨EFI⁩                     209.7 MB   disk0s1
+   2:                 Apple_APFS ⁨Container disk1⁩         121.1 GB   disk0s2
+
+/dev/disk1 (synthesized):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      APFS Container Scheme -                      +121.1 GB   disk1
+                                 Physical Store disk0s2
+   1:                APFS Volume ⁨Macintosh HD⁩            15.4 GB    disk1s1
+   2:              APFS Snapshot ⁨com.apple.os.update-...⁩ 15.4 GB    disk1s1s1
+   3:                APFS Volume ⁨Preboot⁩                 328.8 MB   disk1s2
+   4:                APFS Volume ⁨Recovery⁩                1.1 GB     disk1s3
+   5:                APFS Volume ⁨VM⁩                      2.2 GB     disk1s4
+   6:                APFS Volume ⁨Macintosh HD - Data⁩     96.9 GB    disk1s5
+
 
 Observation:
 The diskutil list command displayed all available storage devices and partitions on the system. I observed that the Mac uses an APFS container with multiple volumes such as Macintosh HD, Recovery, Preboot, VM, and Macintosh HD - Data.
@@ -17,7 +34,13 @@ Command:
 mount
 
 Output:
-(Refer to terminal output)
+/dev/disk1s1s1 on / (apfs, sealed, local, read-only, journaled)
+devfs on /dev (devfs, local, nobrowse)
+/dev/disk1s4 on /System/Volumes/VM (apfs, local, noexec, journaled, noatime, nobrowse)
+/dev/disk1s2 on /System/Volumes/Preboot (apfs, local, journaled, nobrowse)
+/dev/disk1s6 on /System/Volumes/Update (apfs, local, journaled, nobrowse)
+/dev/disk1s5 on /System/Volumes/Data (apfs, local, journaled, nobrowse)
+map auto_home on /System/Volumes/Data/home (autofs, automounted, nobrowse)
 
 Observation:
 The mount command displayed all currently mounted file systems. It showed that different APFS volumes are mounted for system files, user data, recovery, and virtual memory.
@@ -28,9 +51,14 @@ Command:
 df -h
 
 Output:
-Filesystem       Size   Used  Avail Capacity Mounted on
-/dev/disk1s1s1  113Gi   14Gi  4.3Gi    77%   /
-/dev/disk1s5    113Gi   89Gi  4.3Gi    96%   /System/Volumes/Data
+Filesystem       Size   Used  Avail Capacity iused    ifree %iused  Mounted on
+/dev/disk1s1s1  113Gi   14Gi  4.7Gi    76%  502388 48880520    1%   /
+devfs           198Ki  198Ki    0Bi   100%     687        0  100%   /dev
+/dev/disk1s4    113Gi  2.0Gi  4.7Gi    31%       3 48880520    0%   /System/Volumes/VM
+/dev/disk1s2    113Gi  314Mi  4.7Gi     7%    1446 48880520    0%   /System/Volumes/Preboot
+/dev/disk1s6    113Gi   30Mi  4.7Gi     1%      18 48880520    0%   /System/Volumes/Update
+/dev/disk1s5    113Gi   90Gi  4.7Gi    96% 1209973 48880520    2%   /System/Volumes/Data
+map auto_home     0Bi    0Bi    0Bi   100%       0        0  100%   /System/Volumes/Data/home
 
 Observation:
 The df -h command displayed disk usage information in a human-readable format. I observed that the Data volume is using about 96% of its available storage, which indicates that disk space is running low.
@@ -41,7 +69,7 @@ Command:
 stat .
 
 Output:
-16777225 37821667 drwxr-xr-x 4 macair staff 0 128 ...
+16777225 37962793 drwxr-xr-x 4 macair staff 0 128 "Jul  4 00:02:16 2026" "Jul  3 23:03:42 2026" "Jul 4 00:02:16 2026" "Jul  3 21:48:55 2026" 4096 0 0 .
 
 Observation:
 The stat command displayed metadata of the current directory, including inode number, permissions, ownership, and timestamps. This information helps in understanding file system details.
